@@ -1,0 +1,199 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\playwright-learning\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--headed"
+    ],
+    "configFile": "C:\\playwright-learning\\playwright.config.ts",
+    "rootDir": "C:/playwright-learning/tests/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/playwright-learning/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/playwright-learning/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\playwright-learning\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\playwright-learning\\tests\\ui",
+        "snapshotDir": "C:\\playwright-learning\\tests\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://www.amazon.in",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "smita_results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "validateHomePageFilter.ts",
+      "file": "validateHomePageFilter.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Product Filtering",
+          "file": "validateHomePageFilter.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Filter products by category",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 24446,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Laptops' })\nExpected: visible\nError: strict mode violation: getByRole('link', { name: 'Laptops' }) resolved to 6 elements:\n    1) <a class=\"nav-a nav-hasArrow\" href=\"/b/?_encoding=UTF8&node=976392031&ref_=sv_top_elec_mega_2\">…</a> aka getByRole('link', { name: 'Laptops & Accessories' })\n    2) <a class=\"a-color-base a-link-normal\" href=\"/s?rh=n%3A976392031%2Cn%3A1375424031&dc&qid=1794585009&rnid=976392031&ref=sr_nr_n_5\">…</a> aka getByRole('link', { name: 'Laptops', exact: true })\n    3) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Zeb-Fame-Multi-Speakers-Control/dp/B07L3NDN24?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B07L3NDN24\">…</a> aka getByRole('link', { name: 'ZEBRONICS Fame, 2.0 USB' })\n    4) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Wonderbar-Powered-Computer-Speaker/dp/B08K9PX15C?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08K9PX15C\">…</a> aka getByRole('link', { name: 'ZEBRONICS Wonder BAR 10, 2.0' })\n    5) <a class=\"a-link-normal dcl-product-link\" href=\"/ZEBRONICS-Zeb-Warrior-Speaker-Laptops-Desktop/dp/B08SBH499M?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08SBH499M\">…</a> aka getByRole('link', { name: 'ZEBRONICS Zeb-Warrior II 10' })\n    6) <a class=\"a-link-normal dcl-product-link\" href=\"/ASUS-AP1601-Storage-Backpack-Suitable/dp/B0CRDRHHKR?pf_rd_p=c1b136c0-527e-4e96-9585-2af28e8c3bbe&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B0CRDRHHKR\">…</a> aka getByRole('link', { name: 'ASUS AP1601 Laptop Backpack' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Laptops' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Laptops' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Laptops' })\nExpected: visible\nError: strict mode violation: getByRole('link', { name: 'Laptops' }) resolved to 6 elements:\n    1) <a class=\"nav-a nav-hasArrow\" href=\"/b/?_encoding=UTF8&node=976392031&ref_=sv_top_elec_mega_2\">…</a> aka getByRole('link', { name: 'Laptops & Accessories' })\n    2) <a class=\"a-color-base a-link-normal\" href=\"/s?rh=n%3A976392031%2Cn%3A1375424031&dc&qid=1794585009&rnid=976392031&ref=sr_nr_n_5\">…</a> aka getByRole('link', { name: 'Laptops', exact: true })\n    3) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Zeb-Fame-Multi-Speakers-Control/dp/B07L3NDN24?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B07L3NDN24\">…</a> aka getByRole('link', { name: 'ZEBRONICS Fame, 2.0 USB' })\n    4) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Wonderbar-Powered-Computer-Speaker/dp/B08K9PX15C?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08K9PX15C\">…</a> aka getByRole('link', { name: 'ZEBRONICS Wonder BAR 10, 2.0' })\n    5) <a class=\"a-link-normal dcl-product-link\" href=\"/ZEBRONICS-Zeb-Warrior-Speaker-Laptops-Desktop/dp/B08SBH499M?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08SBH499M\">…</a> aka getByRole('link', { name: 'ZEBRONICS Zeb-Warrior II 10' })\n    6) <a class=\"a-link-normal dcl-product-link\" href=\"/ASUS-AP1601-Storage-Backpack-Suitable/dp/B0CRDRHHKR?pf_rd_p=c1b136c0-527e-4e96-9585-2af28e8c3bbe&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B0CRDRHHKR\">…</a> aka getByRole('link', { name: 'ASUS AP1601 Laptop Backpack' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Laptops' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Laptops' })\u001b[22m\n\n    at ProductsPage.filterByCategory (C:\\playwright-learning\\pages\\productPage.ts:39:68)\n    at C:\\playwright-learning\\tests\\ui\\validateHomePageFilter.ts:14:3",
+                        "location": {
+                          "file": "C:\\playwright-learning\\pages\\productPage.ts",
+                          "column": 68,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\..\\pages\\productPage.ts:39\n\n\u001b[0m \u001b[90m 37 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mgo_button\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m expect(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Computers & Accessories'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 39 |\u001b[39m     \u001b[36mawait\u001b[39m expect(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Laptops'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 40 |\u001b[39m   \n \u001b[90m 41 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mlaptops_link\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mdell_link\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\playwright-learning\\pages\\productPage.ts",
+                            "column": 68,
+                            "line": 39
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Laptops' })\nExpected: visible\nError: strict mode violation: getByRole('link', { name: 'Laptops' }) resolved to 6 elements:\n    1) <a class=\"nav-a nav-hasArrow\" href=\"/b/?_encoding=UTF8&node=976392031&ref_=sv_top_elec_mega_2\">…</a> aka getByRole('link', { name: 'Laptops & Accessories' })\n    2) <a class=\"a-color-base a-link-normal\" href=\"/s?rh=n%3A976392031%2Cn%3A1375424031&dc&qid=1794585009&rnid=976392031&ref=sr_nr_n_5\">…</a> aka getByRole('link', { name: 'Laptops', exact: true })\n    3) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Zeb-Fame-Multi-Speakers-Control/dp/B07L3NDN24?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B07L3NDN24\">…</a> aka getByRole('link', { name: 'ZEBRONICS Fame, 2.0 USB' })\n    4) <a class=\"a-link-normal dcl-product-link\" href=\"/Zebronics-Wonderbar-Powered-Computer-Speaker/dp/B08K9PX15C?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08K9PX15C\">…</a> aka getByRole('link', { name: 'ZEBRONICS Wonder BAR 10, 2.0' })\n    5) <a class=\"a-link-normal dcl-product-link\" href=\"/ZEBRONICS-Zeb-Warrior-Speaker-Laptops-Desktop/dp/B08SBH499M?pf_rd_p=d6b4c5fd-083f-47d4-a451-f7823f6af64b&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B08SBH499M\">…</a> aka getByRole('link', { name: 'ZEBRONICS Zeb-Warrior II 10' })\n    6) <a class=\"a-link-normal dcl-product-link\" href=\"/ASUS-AP1601-Storage-Backpack-Suitable/dp/B0CRDRHHKR?pf_rd_p=c1b136c0-527e-4e96-9585-2af28e8c3bbe&pf_rd_r=SEEX63ZE7P1F4TNRC2JX&ref_=EPL-GAMASS_B0CRDRHHKR\">…</a> aka getByRole('link', { name: 'ASUS AP1601 Laptop Backpack' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Laptops' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Laptops' })\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\..\\pages\\productPage.ts:39\n\n\u001b[0m \u001b[90m 37 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mgo_button\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m expect(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Computers & Accessories'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 39 |\u001b[39m     \u001b[36mawait\u001b[39m expect(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Laptops'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 40 |\u001b[39m   \n \u001b[90m 41 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mlaptops_link\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mdell_link\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m\n\u001b[2m    at ProductsPage.filterByCategory (C:\\playwright-learning\\pages\\productPage.ts:39:68)\u001b[22m\n\u001b[2m    at C:\\playwright-learning\\tests\\ui\\validateHomePageFilter.ts:14:3\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T15:49:52.991Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\playwright-learning\\test-results\\validateHomePageFilter.ts--92ae4-Filter-products-by-category-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\playwright-learning\\pages\\productPage.ts",
+                        "column": 68,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1edc9f8712b415d9c511-4b869e98645b0188a2be",
+              "file": "validateHomePageFilter.ts",
+              "line": 12,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T15:49:52.530Z",
+    "duration": 25485.486,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
