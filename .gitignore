@@ -7,3 +7,4 @@ playwright-report/
 screenshots/
 env.xml
 .env
+.auth/

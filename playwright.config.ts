@@ -1,34 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { XMLParser } from 'fast-xml-parser';
+import { loadEnvConfig } from './config/envLoader';
 
 
-
-const xml = readFileSync(path.resolve(__dirname, 'env.xml'), 'utf8');
-const amazon = new XMLParser().parse(xml)?.credentials?.amazon;
-
-if (
-  typeof amazon?.email !== 'string' ||
-  typeof amazon?.password !== 'string' ||
-  !amazon.email ||
-  !amazon.password
-) {
-  throw new Error('Env.xml must contain an Amazon email and password');
-}
-
-process.env.AMAZON_EMAIL = amazon.email;
-process.env.AMAZON_PASSWORD = amazon.password;
-
-
-
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+const envConfig = loadEnvConfig();
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -36,51 +10,48 @@ process.env.AMAZON_PASSWORD = amazon.password;
 export default defineConfig({
 
    timeout: 60_000,
-
-    expect: {
-    timeout: 5_000,
+     expect: {
+     timeout: 5_000,
   },
-  testDir: './tests/ui',
+  testDir: './tests/e2e',
  
   
 
-  /* Run tests in files in parallel */
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel testnpx playwright test --lists on CI. */
   workers: process.env.CI ? 2 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-   reporter: process.env.CI
-  ? [['list'], ['html', { open: 'never', outputFolder: process.env.PW_REPORT_DIR || 'playwright-report' }]]
-  : 'list',
-   
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  reporter: [['html', { open: 'never' }], ['list']],
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://www.amazon.in',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    baseURL: envConfig.uiBaseUrl,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
   },
 
   /* Configure projects for major browsers */
   projects: [
-  {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-  } ,
 
-  {
+    {
+      name: 'api',
+      testMatch: /.*\.api-clients\.spec\.ts/,
+    },
+   
+    {
+    name: 'chromium',
+    testMatch: /.*(\.e2e)?\.spec\.ts/,
+    use: { ...devices['Desktop Chrome'] },
+}
+
+
+
+  /* {
    name: 'Microsoft Edge',
    use: { ...devices['Desktop Edge'], channel: 'msedge' },
     
-}, 
-
+  }, 
+ */
      //{
       // name: 'firefox',
       // use: { ...devices['Desktop Firefox'] },
@@ -115,4 +86,33 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
+
+
+  
+/* const xml = readFileSync(path.resolve(__dirname, 'env.xml'), 'utf8');
+const amazon = new XMLParser().parse(xml)?.credentials?.amazon;
+
+if (
+  typeof amazon?.email !== 'string' ||
+  typeof amazon?.password !== 'string' ||
+  !amazon.email ||
+  !amazon.password
+) {
+  throw new Error('Env.xml must contain an Amazon email and password');
+}
+
+process.env.AMAZON_EMAIL = amazon.email;
+process.env.AMAZON_PASSWORD = amazon.password;
+
+ */
+
+/**
+ * Read environment variables from file.
+ * https://github.com/motdotla/dotenv
+ */
+// import dotenv from 'dotenv';
+// import path from 'path';
+// dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+
 });

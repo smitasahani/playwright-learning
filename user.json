@@ -1,0 +1,36 @@
+
+{
+  "Loginusers": [
+    { "enterprise_worker_1": "enterprise_worker_1" },
+    { "enterprise_worker_2": "enterprise_worker_2" },
+    { "enterprise_worker_3": "enterprise_worker_3" },
+    { "enterprise_worker_4": "enterprise_worker_4" }
+  ],
+
+ "NewRegisterusers": [
+    {
+      "firstName": "enterprise_worker_1",
+      "lastName": "test",
+      "userName": "enterprise_worker_1",
+      "Password": "Welcome1"
+    },
+   {
+      "firstName": "enterprise_worker_2",
+      "lastName": "test",
+      "userName": "enterprise_worker_2",
+      "Password": "Welcome1"
+    },
+    {
+      "firstName": "enterprise_worker_3",
+      "lastName": "test",
+      "userName": "enterprise_worker_3",
+      "Password": "Welcome1"
+    },
+    {
+      "firstName": "enterprise_worker_4",
+      "lastName": "test",
+      "userName": "enterprise_worker_4",
+      "Password": "Welcome1"
+    }
+  ]
+}
