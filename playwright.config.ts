@@ -21,7 +21,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: [['html', { open: 'never' }], ['list']],
+ reporter: [
+  ['html', { outputFolder: 'C:\\playwright-learning\\playwright-report', open: 'never' }],
+  ['list'],
+],
   use: {
     baseURL: envConfig.uiBaseUrl,
     trace: 'on-first-retry',
